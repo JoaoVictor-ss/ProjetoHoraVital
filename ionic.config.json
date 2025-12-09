@@ -1,0 +1,7 @@
+{
+  "name": "ProjetoHoraVitalFinal",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
