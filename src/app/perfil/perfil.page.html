@@ -5,7 +5,11 @@
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-icon class="fotoPerfil" name="person-outline"></ion-icon>
+  <img 
+    [src]="profileImage || 'assets/icon/horavital.png'"
+    class="fotoPerfil"
+    (click)="trocarFoto()"
+  />
 
   <h2>{{userData?.nome || 'Nome não Disponível'}}</h2>
 

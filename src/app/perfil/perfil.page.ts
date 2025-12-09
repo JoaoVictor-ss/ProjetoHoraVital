@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
@@ -39,6 +40,7 @@ import { Subscription } from 'rxjs';
 })
 export class PerfilPage implements OnInit {
   userData: any = null;
+  profileImage : string | null = null;
   private userSub: Subscription | null = null;
 
 
@@ -48,8 +50,27 @@ export class PerfilPage implements OnInit {
     onAuthStateChanged(this.authService['auth'], async (user: User | null) => {
       if (user) {
         this.userData = await this.authService.getUserData(user.uid);
+        if (this.userData?.foto) {
+          this.profileImage = this.userData.foto;
+        }
       }
     });
+  }
+
+  async trocarFoto() {
+    const photo = await Camera.getPhoto ({
+      quality: 90,
+      resultType: CameraResultType.DataUrl,
+      source: CameraSource.Photos,
+    });
+
+    this.profileImage = photo.dataUrl ?? null;
+
+    if(this.userData) {
+      await this.authService.updateUserData(this.userData.uid, {
+        foto: this.profileImage,
+      });
+    }
   }
 
   ngOnDestroy() {

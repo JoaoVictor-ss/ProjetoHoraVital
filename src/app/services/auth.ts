@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Auth, createUserWithEmailAndPassword, signInWithEmailAndPassword, User } from '@angular/fire/auth';
-import { Firestore, doc, setDoc, getDoc, docData } from '@angular/fire/firestore';
+import { Firestore, doc, setDoc, getDoc, docData, updateDoc, arrayUnion, arrayRemove } from '@angular/fire/firestore';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -60,5 +60,23 @@ export class AuthService {
   getUserDataRealtime(uid : string): Observable<any> {
     const userDoc = doc(this.firestore, 'users', uid);
     return docData(userDoc, {idField: 'uid'}) as Observable<any>;
+  }
+
+  async updateUserData(uid: string, data: any): Promise<void> {
+    const userRef = doc(this.firestore, 'users', uid);
+    await updateDoc(userRef, data);
+  }
+
+  async addFcmToken(uid: string, token: string): Promise<void> {
+    const userRef = doc(this.firestore, 'users', uid);
+    await updateDoc(userRef, {
+      fcmTokens: arrayUnion(token)
+    });
+  }
+  async removeFcmToken(uid: string, token: string): Promise<void> {
+      const userRef = doc(this.firestore, 'users', uid);
+      await updateDoc(userRef, {
+        fcmTokens: arrayRemove(token)
+    });
   }
 }

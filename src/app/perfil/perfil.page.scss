@@ -11,10 +11,13 @@ ion-card {
 }
 
 .fotoPerfil {
-  font-size: 60px;
-  color: gray;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 20px auto;
   display: block;
-  margin: 30px auto;
+  cursor: pointer;
 }
 
 .alturaPeso {

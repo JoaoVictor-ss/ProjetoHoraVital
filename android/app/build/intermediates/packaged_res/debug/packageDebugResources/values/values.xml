@@ -3,7 +3,13 @@
     <color name="ic_launcher_background">#FFFFFF</color>
     <string name="app_name">ProjetoHoraVitalFinal</string>
     <string name="custom_url_scheme">io.ionic.starter</string>
+    <string name="gcm_defaultSenderId" translatable="false">452426976090</string>
+    <string name="google_api_key" translatable="false">AIzaSyBzcj7gITGWpeIwCKgouwL3JsSv6jepYCQ</string>
+    <string name="google_app_id" translatable="false">1:452426976090:android:501ab445d87fb3f45d8163</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyBzcj7gITGWpeIwCKgouwL3JsSv6jepYCQ</string>
+    <string name="google_storage_bucket" translatable="false">projetohoravital-d7548.firebasestorage.app</string>
     <string name="package_name">io.ionic.starter</string>
+    <string name="project_id" translatable="false">projetohoravital-d7548</string>
     <string name="title_activity_main">ProjetoHoraVitalFinal</string>
     <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
         

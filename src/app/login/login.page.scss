@@ -1,3 +1,37 @@
+/* Estilo do conteúdo da página */
+ion-content {
+  --background: #fff;
+}
+
+/* Centraliza a logo e cria um espaço maior acima */
+.logo {
+  display: flex;
+  justify-content: center;  /* Centraliza horizontalmente */
+  align-items: center;      /* Centraliza verticalmente */
+  margin-top: 40px;         /* Espaço maior acima da logo */
+  margin-bottom: 20px;      /* Espaço abaixo da logo */
+}
+
+.logo img {
+  max-width: 100%;
+  height: 150px;
+  display: block;
+  margin: 0 auto; /* Garante a centralização da imagem */
+}
+
+/* Estilos do cartão com os inputs */
+.form-card {
+  --max-width: 100%;
+  background: transparent;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: auto; /* Altura automática para o conteúdo */
+  box-shadow: none;
+}
+
+/* Estilo do botão de login */
 .submit {
   --background: transparent;
   --color: #000;
@@ -8,64 +42,24 @@
   --padding-top: 10px;
   --padding-bottom: 10px;
   width: 70%;
-  margin: 50px auto 0 auto;
+  margin: 20px auto; /* Margin ajustado para o espaçamento entre os botões */
 }
 
-/* estilos adicionados */
-ion-content {
-  --background: #fff;
-}
-
-.logo img {
-  max-width: 100%;
-  height: 150px;
-  margin-left: 125px;
-  padding: 20px;
-}
-
-/* cartão central com inputs */
-.form-card {
-  --max-width: 100%;
-  background: transparent;
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  height: 480px;
-  box-shadow: none;
-}
-
-/* botão continuar com Google */
-.google-btn {
-  --background: transparent;
-  --color: #000;
+/* Estilo do botão "Registrar-se" */
+.register {
+  --background: #007BFF; /* Cor de fundo azul */
+  --color: #fff;         /* Cor do texto branco */
   --border-radius: 4px;
-  --border-color: #000;
+  --border-color: #007BFF;
   --border-style: solid;
   --border-width: 1px;
   --padding-top: 10px;
   --padding-bottom: 10px;
   width: 70%;
-  margin: 0px auto;
+  margin: 10px auto; /* Ajuste no espaçamento entre os botões */
 }
 
-/* botão registrar fixo em baixo, azul */
-.register {
-  position: fixed;
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: 16px;
-  width: calc(100% - 40px);
-  max-width: 360px;
-  color: #fff;
-  text-align: center;
-  padding: 10px 14px;
-  border-radius: 6px;
-  font-weight: 600;
-  z-index: 60;
-}
-
-/* pequenos ajustes responsivos */
+/* Ajustes responsivos */
 @media (min-width: 420px) {
   .page-login {
     padding-top: 48px;

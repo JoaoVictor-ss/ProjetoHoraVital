@@ -14,13 +14,18 @@
            style="position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; object-fit: contain;">
 
       <ion-card-header>
-        <ion-card-title style="font-weight: bolder; font-size: 28px;">{{ lembrete.situacao }}</ion-card-title>
-        <ion-card-subtitle><ion-icon name="calendar"></ion-icon>
+        <ion-card-title style="font-weight: bolder; font-size: 28px;">
+          {{ lembrete.situacao }}
+        </ion-card-title>
+
+        <ion-card-subtitle>
+          <ion-icon name="calendar"></ion-icon>
           {{ lembrete.dataInicio }}
         </ion-card-subtitle>
-        <ion-card-subtitle><ion-icon name="calendar"></ion-icon>
-          {{ lembrete.dataFim }}
 
+        <ion-card-subtitle>
+          <ion-icon name="calendar"></ion-icon>
+          {{ lembrete.dataFim }}
         </ion-card-subtitle>
       </ion-card-header>
 
@@ -29,7 +34,9 @@
         <ion-item lines="none" *ngFor="let med of lembrete.medicamentos">
           <ion-label>
             <h2 style="font-weight: bolder;">{{ med.nome }}</h2>
-            <p><strong><ion-icon name="time-outline"></ion-icon></strong> {{ med.horarios.join(' • ') }}</p>
+            <p><strong>
+              <ion-icon name="time-outline"></ion-icon>
+            </strong> {{ med.horarios.join(' • ') }}</p>
           </ion-label>
         </ion-item>
 
@@ -41,11 +48,15 @@
           <ion-button color="danger" (click)="finalizar(lembrete)">
             Finalizar
           </ion-button>
-
-          <ion-button color="warning" (click)="toggleAlarm(lembrete.id)">
-            {{ alarms[lembrete.id] ? 'Desligar Alarme' : 'Ligar Alarme' }}
-          </ion-button>
         </div>
+
+        <ion-button 
+          *ngIf="lembreteTocando === lembrete.id"
+          color="danger"
+          expand="block"
+          (click)="desligarAlarme()">
+          Desligar Alarme
+        </ion-button>
 
       </ion-card-content>
 

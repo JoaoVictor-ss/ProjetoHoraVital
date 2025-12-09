@@ -4,38 +4,85 @@ ion-card {
   padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  height: 490px;
+  gap: 10px; /* Ajuste o espaçamento entre os itens */
+  height: auto;
   box-shadow: none;
 }
 
 .submit-button {
-  --background: blue;
+  --background: #007BFF;
   --color: white;
   --border-radius: 4px;
-  width: 50%;
-  margin: 5px auto 0 auto;
+  width: 60%;
+  margin: 10px auto 0 auto;
+  padding: 12px;
+  font-size: 16px;
+}
+
+.logo-cadastro {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
 }
 
 .logo-cadastro img {
   max-width: 100%;
   height: 150px;
-  margin-left: 125px;
-  padding: 20px;
+  display: block;
+  margin: 0 auto;
 }
 
-.alturaIdade {
+ion-item {
+  --padding-start: 12px;
+  --padding-end: 12px;
+}
+
+.alturaIdade, .pesoSexo, .doencasContato {
+  width: 100%; /* Ajuste para ocupar toda a largura disponível */
+}
+
+.pesoSexo, .doencasContato {
   margin-right: 10px;
 }
 
-.pesoSexo {
-  margin-right: 10px;
+ion-input, ion-select {
+  --padding-start: 12px;
+  --padding-end: 12px;
+  font-size: 16px;
 }
 
-.doençasContato {
-  margin-right: 10px;
+ion-item > ion-input, ion-item > ion-select {
+  margin-bottom: 12px;
 }
 
-.email {
-  margin-top: 10px;
+/* Campo de senha com toggle */
+ion-item > ion-input[type="password"] {
+  position: relative;
+}
+
+ion-item > ion-input[type="password"] ion-input-password-toggle {
+  position: absolute;
+  right: 10px;
+}
+
+ion-input[fill="outline"], ion-select[fill="outline"] {
+  --border-radius: 8px;
+  --box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+ion-select {
+  --padding-start: 10px;
+  --padding-end: 10px;
+}
+
+/* Responsividade para telas menores */
+@media (max-width: 768px) {
+  .alturaIdade, .pesoSexo, .doencasContato {
+    width: 100%; /* Garantir que ocupe toda a largura em telas pequenas */
+  }
+
+  ion-item {
+    --padding-start: 10px;
+    --padding-end: 10px;
+  }
 }

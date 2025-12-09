@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "452426976090",
+    "project_id": "projetohoravital-d7548",
+    "storage_bucket": "projetohoravital-d7548.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:452426976090:android:501ab445d87fb3f45d8163",
+        "android_client_info": {
+          "package_name": "io.ionic.starter"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBzcj7gITGWpeIwCKgouwL3JsSv6jepYCQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
