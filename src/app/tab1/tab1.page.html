@@ -1,17 +1,62 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>
-      Tab 1
-    </ion-title>
+    <ion-title>Lembretes</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 1</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
 
-  <app-explore-container name="Tab 1 page"></app-explore-container>
+  <ion-list *ngIf="lembretes.length > 0; else vazio">
+
+    <ion-card *ngFor="let lembrete of lembretes">
+
+      <img src="assets/icon/horavital.png" alt="Logo" 
+           style="position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; object-fit: contain;">
+
+      <ion-card-header>
+        <ion-card-title style="font-weight: bolder; font-size: 28px;">{{ lembrete.situacao }}</ion-card-title>
+        <ion-card-subtitle><ion-icon name="calendar"></ion-icon>
+          {{ lembrete.dataInicio }}
+        </ion-card-subtitle>
+        <ion-card-subtitle><ion-icon name="calendar"></ion-icon>
+          {{ lembrete.dataFim }}
+
+        </ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <ion-item lines="none" *ngFor="let med of lembrete.medicamentos">
+          <ion-label>
+            <h2 style="font-weight: bolder;">{{ med.nome }}</h2>
+            <p><strong><ion-icon name="time-outline"></ion-icon></strong> {{ med.horarios.join(' • ') }}</p>
+          </ion-label>
+        </ion-item>
+
+        <div class="acoes">
+          <ion-button color="primary" (click)="editar(lembrete)">
+            Editar
+          </ion-button>
+
+          <ion-button color="danger" (click)="finalizar(lembrete)">
+            Finalizar
+          </ion-button>
+
+          <ion-button color="warning" (click)="toggleAlarm(lembrete.id)">
+            {{ alarms[lembrete.id] ? 'Desligar Alarme' : 'Ligar Alarme' }}
+          </ion-button>
+        </div>
+
+      </ion-card-content>
+
+    </ion-card>
+
+  </ion-list>
+
+  <ng-template #vazio>
+    <p style="text-align:center; margin-top: 40px; color: #888;">
+      Nenhum lembrete cadastrado.
+    </p>
+  </ng-template>
+
 </ion-content>

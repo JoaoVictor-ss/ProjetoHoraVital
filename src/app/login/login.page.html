@@ -1,0 +1,22 @@
+<ion-content class="page-login" [fullscreen]="true">
+  <div class="logo">
+    <img src="assets/icon/horavital.png" alt="logo">
+  </div>
+
+  <ion-card class="form-card">
+    <ion-item>
+      <ion-input fill="outline" placeholder="Email" type="Email" [(ngModel)]="email"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input fill="outline" placeholder="Senha" type="password" [(ngModel)]="senha">
+        <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+      </ion-input>
+    </ion-item>
+
+    <ion-button class="submit" (click)="entrar()">Entrar</ion-button>
+
+    <ion-button class="register" [routerLink]="['/cadastro']">Registrar-se</ion-button>
+  </ion-card>
+
+</ion-content>

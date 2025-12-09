@@ -1,0 +1,130 @@
+<ion-header translucent="true">
+  <ion-toolbar>
+
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tab1"></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>Editar Lembrete</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-spinner *ngIf="carregando"></ion-spinner>
+
+  <div *ngIf="!carregando">
+
+    <!-- Situação -->
+    <ion-item>
+      <ion-input
+        label="Situação"
+        label-placement="floating"
+        [(ngModel)]="lembrete.situacao">
+      </ion-input>
+    </ion-item>
+
+    <!-- Quantidade de medicamentos (não pode editar quantidade, apenas exibir) -->
+    <ion-item>
+      <ion-label>Quantidade de medicamentos: {{ lembrete.medicamentos?.length }}</ion-label>
+    </ion-item>
+
+    <!-- MEDICAMENTOS -->
+    <ion-card *ngFor="let med of lembrete.medicamentos; let i = index">
+      <ion-card-header>
+        <ion-card-title>Medicamento {{ i + 1 }}</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <!-- Nome -->
+        <ion-item>
+          <ion-input
+            label="Nome"
+            label-placement="floating"
+            [(ngModel)]="med.nome">
+          </ion-input>
+        </ion-item>
+
+        <!-- Vezes ao dia -->
+        <ion-item>
+          <ion-input
+            type="number"
+            label="Vezes ao dia"
+            label-placement="floating"
+            [(ngModel)]="med.vezesPorDia"
+            (ionChange)="ajustarHorarioEdicao(med)">
+          </ion-input>
+        </ion-item>
+
+        <!-- Horários -->
+        <div *ngFor="let h of med.horarios; let idx = index">
+          <ion-item>
+            <ion-input
+              type="time"
+              label="Horário {{ idx + 1 }}"
+              label-placement="stacked"
+              [(ngModel)]="med.horarios[idx]">
+            </ion-input>
+
+            <ion-button
+              fill="clear"
+              color="danger"
+              (click)="removerHorario(i, idx)">
+              Remover
+            </ion-button>
+          </ion-item>
+        </div>
+
+        <!-- Adicionar horário extra -->
+        <ion-button expand="block" color="primary" (click)="adicionarHorario(i)">
+          Adicionar Horário
+        </ion-button>
+
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Uso contínuo -->
+    <ion-item>
+      <ion-label>Uso contínuo</ion-label>
+      <ion-checkbox
+        [(ngModel)]="lembrete.usoContinuo"
+        (ionChange)="calcularDataFim()">
+      </ion-checkbox>
+    </ion-item>
+
+    <!-- Data início -->
+    <ion-item>
+      <ion-input
+        type="date"
+        label="Data de início"
+        label-placement="floating"
+        [(ngModel)]="lembrete.dataInicio"
+        (ionChange)="calcularDataFim()">
+      </ion-input>
+    </ion-item>
+
+    <!-- Dias -->
+    <ion-item *ngIf="!lembrete.usoContinuo">
+      <ion-input
+        type="number"
+        label="Dias de uso"
+        label-placement="floating"
+        [(ngModel)]="lembrete.dias"
+        (ionChange)="calcularDataFim()">
+      </ion-input>
+    </ion-item>
+
+    <!-- Data final -->
+    <ion-item *ngIf="lembrete.dataFim">
+      <ion-label>Data Final: {{ formatarData(lembrete.dataFim) }}</ion-label>
+    </ion-item>
+
+    <!-- BOTÃO SALVAR -->
+    <ion-button expand="block" color="success" class="ion-margin-top" (click)="salvarAlteracoes()">
+      Salvar Alterações
+    </ion-button>
+
+  </div>
+
+</ion-content>

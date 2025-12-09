@@ -1,0 +1,39 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Perfil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-icon class="fotoPerfil" name="person-outline"></ion-icon>
+
+  <h2>{{userData?.nome || 'Nome não Disponível'}}</h2>
+
+  <ion-card>
+
+    <div class="alturaPeso">
+      <ion-label><strong>Altura:</strong> {{userData?.altura || '-'}}</ion-label>
+      <ion-label><strong>Peso:</strong> {{userData?.peso  || '-'}} Kg</ion-label>
+    </div>
+    <div class="idadeSexo">
+      <ion-label><strong>Idade:</strong> {{userData?.idade || '-'}}</ion-label>
+      <ion-label><strong>Sexo:</strong> {{userData?.sexo || '-'}}</ion-label>
+    </div>
+    <div class="doenças">
+      <ion-label><strong>Doenças:</strong> {{userData?.doencas || 'Nenhuma Doença'}}</ion-label>
+    </div>
+    <div class="email">
+      <ion-label><strong>Email:</strong> {{userData?.email || '-'}}</ion-label>
+    </div>
+    <div class="telefone">
+      <ion-label><strong>Telefone para contato:</strong> {{userData?.telefone || '-'}}</ion-label>
+    </div>
+    <div>
+      <ion-button expand="block" routerLink="/editar-perfil">
+        EDITAR PERFIL
+      </ion-button>
+      <ion-button class="sair" [routerLink]="['/login']">Sair</ion-button>
+    </div>
+  </ion-card>
+
+</ion-content>
