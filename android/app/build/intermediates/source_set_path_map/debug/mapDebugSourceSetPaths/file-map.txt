@@ -35,5 +35,4 @@ io.ionic.starter.app-debug-33 C:\Users\anjof\ProjetoHoraVitalFinal\node_modules\
 io.ionic.starter.app-debug-34 C:\Users\anjof\ProjetoHoraVitalFinal\node_modules\@capacitor\app\android\build\intermediates\packaged_res\debug\packageDebugResources
 io.ionic.starter.app-debug-35 C:\Users\anjof\ProjetoHoraVitalFinal\node_modules\@capacitor\haptics\android\build\intermediates\packaged_res\debug\packageDebugResources
 io.ionic.starter.app-debug-36 C:\Users\anjof\ProjetoHoraVitalFinal\node_modules\@capacitor\keyboard\android\build\intermediates\packaged_res\debug\packageDebugResources
-io.ionic.starter.app-debug-37 C:\Users\anjof\ProjetoHoraVitalFinal\node_modules\@capacitor\local-notifications\android\build\intermediates\packaged_res\debug\packageDebugResources
-io.ionic.starter.app-debug-38 C:\Users\anjof\ProjetoHoraVitalFinal\node_modules\@capacitor\status-bar\android\build\intermediates\packaged_res\debug\packageDebugResources
+io.ionic.starter.app-debug-37 C:\Users\anjof\ProjetoHoraVitalFinal\node_modules\@capacitor\status-bar\android\build\intermediates\packaged_res\debug\packageDebugResources
